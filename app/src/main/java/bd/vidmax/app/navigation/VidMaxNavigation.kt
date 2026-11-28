@@ -20,6 +20,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import bd.vidmax.app.ui.screens.*
 import bd.vidmax.app.ui.search.SearchFeatureScreen
+import bd.vidmax.app.ui.download.DownloadsFeatureScreen
 
 private data class NavItem(
     val route: String,
@@ -66,7 +67,7 @@ fun VidMaxNavigation() {
         ) {
             composable("home") { HomeScreen(padding) }
             composable("search") { SearchFeatureScreen(padding) }
-            composable("downloads") { DownloadsScreen(padding) }
+            composable("downloads") { DownloadsFeatureScreen(padding) }
             composable("library") { LibraryScreen(padding) }
             composable("settings") { SettingsScreen(padding) }
         }
