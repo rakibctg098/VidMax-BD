@@ -92,11 +92,16 @@ fun SearchFeatureScreen(
             Text("${state.items.size} results", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             state.sources.forEach { source ->
                 val status = when {
-                    source.error != null -> "${source.sourceName}: unavailable"
+                    source.error != null -> "${source.sourceName}: error — ${source.error.take(140)}"
                     source.items.isNotEmpty() -> "${source.sourceName}: ${source.items.size} found"
                     else -> "${source.sourceName}: no matches"
                 }
-                Text(status, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    status,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = if (source.error != null) MaterialTheme.colorScheme.error
+                    else MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
             if (state.items.isEmpty()) {
                 Text("No results found. Try another search or check your internet connection.",
