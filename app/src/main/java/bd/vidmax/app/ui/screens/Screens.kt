@@ -1,4 +1,5 @@
 package bd.vidmax.app.ui.screens
+import bd.vidmax.app.ui.search.OwnCatalogSettingsCard
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -146,6 +147,7 @@ fun SettingsScreen(padding: PaddingValues) {
         SettingToggle(Icons.Default.DarkMode, "Dark appearance", darkMode) { darkMode = it }
         SettingToggle(Icons.Default.Notifications, "Notifications", notifications) { notifications = it }
         SettingRow(Icons.Default.Storage, "Storage", "Manage app storage")
+        OwnCatalogSettingsCard()
         Text("VidMax BD • Version 1.0.0", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
     }
 }

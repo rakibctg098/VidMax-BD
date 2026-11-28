@@ -19,8 +19,13 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import bd.vidmax.app.ui.screens.*
+import bd.vidmax.app.ui.search.SearchFeatureScreen
 
-private data class NavItem(val route: String, val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
+private data class NavItem(
+    val route: String,
+    val label: String,
+    val icon: androidx.compose.ui.graphics.vector.ImageVector
+)
 
 @Composable
 fun VidMaxNavigation() {
@@ -49,7 +54,7 @@ fun VidMaxNavigation() {
                             }
                         },
                         icon = { Icon(item.icon, contentDescription = item.label) },
-                        label = { Text(item.label) }
+                        label = { Text(item.label, maxLines = 1) }
                     )
                 }
             }
@@ -57,11 +62,10 @@ fun VidMaxNavigation() {
     ) { padding ->
         NavHost(
             navController = navController,
-            startDestination = "home",
-            modifier = androidx.compose.ui.Modifier
+            startDestination = "home"
         ) {
             composable("home") { HomeScreen(padding) }
-            composable("search") { SearchScreen(padding) }
+            composable("search") { SearchFeatureScreen(padding) }
             composable("downloads") { DownloadsScreen(padding) }
             composable("library") { LibraryScreen(padding) }
             composable("settings") { SettingsScreen(padding) }
