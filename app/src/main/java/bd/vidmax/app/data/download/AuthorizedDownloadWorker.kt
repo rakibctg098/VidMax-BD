@@ -2,7 +2,7 @@ package bd.vidmax.app.data.download
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
-import android.app.ServiceInfo
+import android.content.pm.ServiceInfo
 import android.content.Context
 import android.os.Build
 import androidx.core.app.NotificationCompat
@@ -14,7 +14,7 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import okhttp3.toHttpUrlOrNull
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.TimeUnit
@@ -144,10 +144,10 @@ class AuthorizedDownloadWorker(
                 }
                 val append = existing > 0L && response.code == 206
                 val outputStart = if (append) existing else 0L
-                val bodyLength = response.body.contentLength()
+                val body = response.body ?: throw IOException("The server returned an empty response body.")
+                val bodyLength = body.contentLength()
                 val total = rangeMatch?.groupValues?.get(3)?.toLongOrNull()
                     ?: if (bodyLength < 0L) -1L else outputStart + bodyLength
-                val body = response.body
                 java.io.FileOutputStream(part, append).buffered().use { sink ->
                     body.byteStream().use { input ->
                         val buffer = ByteArray(DEFAULT_BUFFER_SIZE * 4)
