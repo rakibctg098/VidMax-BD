@@ -1,20 +1,18 @@
-VidMax BD — Phase 4 Download UI patch
+VidMax BD — Phase 4 Download UI (legacy compatibility)
 
-Included:
-- DownloadRepository with HTTPS-only authorization checks and Android DownloadManager integration.
-- Search result Download button only when MediaItem.downloadable is true and downloadUrl is present.
-- Downloads screen with status, byte/progress information, cancel, open completed file, and remove history.
-- Existing downloads are stored in app-private SharedPreferences metadata. Downloaded files are stored in the app-specific external Downloads directory.
+The original Phase 4 downloader used Android DownloadManager. Its saved history is still supported by the current app as legacy entries.
 
-Install:
-1. Extract this ZIP in the VidMax-BD project root.
-2. Replace the included files only.
-3. Update VidMaxNavigation.kt so the downloads route calls DownloadsFeatureScreen(padding):
-   import bd.vidmax.app.ui.download.DownloadsFeatureScreen
-   composable("downloads") { DownloadsFeatureScreen(padding) }
-4. Run git diff --check and inspect git status.
-5. Commit and push only after reviewing the changes; build using GitHub Actions.
+Current implementation is documented in PHASE5-DOWNLOAD-ENGINE.txt:
+- New downloads use WorkManager + OkHttp.
+- HTTPS-only authorization checks.
+- Foreground notification and progress reporting.
+- Pause/resume with HTTP Range support where the server allows it.
+- FileProvider-based opening of completed app-specific downloads.
 
-Note:
-- Removing an entry from the VidMax history does not delete the downloaded file.
-- iTunes and Internet Archive results remain non-downloadable unless a source explicitly supplies an authorized HTTPS download URL.
+Install/build:
+1. Review the project changes before replacing an existing checkout.
+2. Run git diff --check.
+3. Build with the repository's Android Debug APK GitHub Actions workflow.
+
+Removing an entry from VidMax history does not delete its completed file.
+Third-party iTunes and Internet Archive search results remain non-downloadable unless a source explicitly provides an authorized HTTPS download URL.

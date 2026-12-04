@@ -1,0 +1,19 @@
+VidMax BD Phase 5 — Authorized Resumable Download Engine
+
+Implemented:
+- Replaced new downloads' DownloadManager path with a WorkManager-based worker.
+- HTTPS-only URL validation; URL credentials are rejected.
+- HTTPS redirects are followed manually with a five-hop limit and scheme validation.
+- Foreground data-sync notification while downloading.
+- Progress reporting in WorkManager and the Downloads screen.
+- Pause/resume with partial-file preservation and HTTP Range requests.
+- Existing DownloadManager history remains readable as legacy entries.
+- FileProvider is used to open app-specific downloaded files safely.
+
+Not implemented in this phase:
+- HLS playlist parsing/segment assembly.
+- Encrypted HLS, DRM or platform-protected stream extraction.
+- yt-dlp/NewPipe extraction from arbitrary page URLs.
+- Separate audio/video stream merging or FFmpeg.
+
+Download authorization remains explicit: only source results with downloadable=true and a valid HTTPS downloadUrl can enter the engine.

@@ -19,7 +19,9 @@ data class DownloadEntry(
     val downloadedBytes: Long = 0L,
     val totalBytes: Long = -1L,
     val reason: Int = 0,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
+    val engine: String = "legacy",
+    val errorMessage: String? = null
 ) {
     val progress: Int
         get() = if (totalBytes > 0L) {

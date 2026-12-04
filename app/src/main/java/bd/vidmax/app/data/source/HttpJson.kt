@@ -2,6 +2,7 @@ package bd.vidmax.app.data.source
 
 import org.json.JSONObject
 import java.net.HttpURLConnection
+import java.net.URI
 import java.net.URL
 
 internal object HttpJson {
@@ -27,8 +28,11 @@ internal object HttpJson {
     fun safeHttps(value: String?): String? {
         if (value.isNullOrBlank()) return null
         return runCatching {
-            val url = URL(value)
-            value.takeIf { url.protocol.equals("https", ignoreCase = true) }
+            val uri = URI(value)
+            value.takeIf {
+                uri.scheme.equals("https", ignoreCase = true) &&
+                    !uri.host.isNullOrBlank() && uri.rawUserInfo == null
+            }
         }.getOrNull()
     }
 }

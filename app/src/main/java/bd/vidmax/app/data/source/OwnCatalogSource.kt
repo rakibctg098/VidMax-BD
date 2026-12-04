@@ -24,7 +24,7 @@ class OwnCatalogSource(private val baseUrlProvider: () -> String) : MediaSource 
         val base = baseUrlProvider().trim().trimEnd('/')
         if (base.isBlank()) return emptyList()
         val parsed = runCatching { Uri.parse(base) }.getOrNull()
-        require(parsed?.scheme == "https" && !parsed.host.isNullOrBlank()) {
+        require(parsed?.scheme == "https" && !parsed.host.isNullOrBlank() && parsed.userInfo == null) {
             "Own catalog URL must use HTTPS"
         }
         return withContext(Dispatchers.IO) {

@@ -15,6 +15,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.Button
@@ -127,6 +128,24 @@ fun DownloadsFeatureScreen(padding: androidx.compose.foundation.layout.PaddingVa
                 items(entries, key = { it.downloadId }) { entry ->
                     DownloadEntryCard(
                         entry = entry,
+                        onPause = {
+                            scope.launch {
+                                val updated = withContext(Dispatchers.IO) {
+                                    repository.pause(entry.downloadId)
+                                    repository.refresh()
+                                }
+                                entries = updated
+                            }
+                        },
+                        onResume = {
+                            scope.launch {
+                                val updated = withContext(Dispatchers.IO) {
+                                    repository.resume(entry.downloadId)
+                                    repository.refresh()
+                                }
+                                entries = updated
+                            }
+                        },
                         onCancel = {
                             scope.launch {
                                 val updated = withContext(Dispatchers.IO) {
@@ -178,6 +197,8 @@ fun DownloadsFeatureScreen(padding: androidx.compose.foundation.layout.PaddingVa
 @Composable
 private fun DownloadEntryCard(
     entry: DownloadEntry,
+    onPause: () -> Unit,
+    onResume: () -> Unit,
     onCancel: () -> Unit,
     onRemove: () -> Unit,
     onOpen: () -> Unit
@@ -187,7 +208,7 @@ private fun DownloadEntryCard(
         DownloadStatus.DOWNLOADING -> "Downloading"
         DownloadStatus.PAUSED -> "Paused"
         DownloadStatus.COMPLETED -> "Completed"
-        DownloadStatus.FAILED -> "Failed (code ${entry.reason})"
+        DownloadStatus.FAILED -> entry.errorMessage?.let { "Failed • $it" } ?: "Failed (code ${entry.reason})"
         DownloadStatus.CANCELLED -> "Cancelled"
     }
 
@@ -223,6 +244,20 @@ private fun DownloadEntryCard(
                     Button(onClick = onOpen) {
                         Icon(Icons.Default.FolderOpen, contentDescription = null)
                         Text(" Open")
+                    }
+                }
+                if (entry.engine == "resumable" &&
+                    (entry.status == DownloadStatus.QUEUED || entry.status == DownloadStatus.DOWNLOADING)
+                ) {
+                    OutlinedButton(onClick = onPause) {
+                        Icon(Icons.Default.Pause, contentDescription = null)
+                        Text(" Pause")
+                    }
+                }
+                if (entry.engine == "resumable" && entry.status == DownloadStatus.PAUSED) {
+                    Button(onClick = onResume) {
+                        Icon(Icons.Default.PlayArrow, contentDescription = null)
+                        Text(" Resume")
                     }
                 }
                 if (entry.status == DownloadStatus.QUEUED ||
